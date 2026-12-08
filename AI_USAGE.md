@@ -1,25 +1,53 @@
+
 # AI Improvement Record
 
 ## Original Development
 
-Explain how you developed the original version and describe any AI assistance used before the first required commit. AI use during this stage should be minimal.
+The original application was developed in PyCharm as a
+menu-driven personal income and expense tracker with
+transaction management, financial summaries, and CSV
+file storage. The working version was tested and
+pushed to GitHub.
 
 ## AI Tools Used
 
-List each AI tool used while improving the application.
+- OpenAI ChatGPT
 
 ## Improvements Requested
 
-Describe the important prompts or requests you gave the AI. Do not paste a complete chat transcript.
+- Improve transaction date validation.
+- Prevent invalid transaction amounts.
+- Add confirmation before deleting transactions.
+- Prevent empty categories and descriptions.
+- Improve CSV file handling and documentation.
 
 ## Changes Accepted
 
-For each major accepted change, explain what changed, why you accepted it, and how you verified that you understood it.
+- Date validation: Used datetime to reject invalid dates.
+  I tested this by entering an incorrect date.
+
+- Amount validation: Used math.isfinite() to prevent
+  invalid numerical values. I tested this using nan.
+
+- Deletion confirmation: Added a confirmation prompt to
+  prevent accidental deletion. I cancelled a deletion
+  and verified that the transaction remained.
+
+- Empty input validation: Added loops to require categories
+  and descriptions. I tested both by leaving them blank.
+
+- File handling: Improved the CSV file path and error
+  handling to make transaction storage more reliable.
 
 ## Changes Rejected or Revised
 
-Describe any AI suggestion you rejected or modified and explain why.
+The existing five-option menu was retained while improvements
+were made to the individual functions.
 
 ## What I Learned
 
-Explain what you learned by reviewing and applying the AI-assisted improvements.
+This project helped me understand how functions, loops,
+conditional statements, lists, dictionaries, exception
+handling, and CSV files work together in a Python application.
+I also learned how input validation prevents incorrect data
+and how GitHub tracks changes through commits.

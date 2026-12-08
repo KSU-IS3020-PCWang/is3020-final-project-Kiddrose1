@@ -4,6 +4,8 @@
 # GitHub: Kiddrose1
 # IS 3020 Final Project
 import csv
+from datetime import datetime
+import math
 from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent / "data" / "transactions.csv"
@@ -15,14 +17,32 @@ def add_transaction(transactions):
         print("Invalid transaction type.")
         return
 
-    date = input("Enter date (YYYY-MM-DD): ")
-    category = input("Enter category: ")
-    description = input("Enter description: ")
+
+    while True:
+        date = input("Enter date (YYYY-MM-DD): ")
+
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+            break
+        except ValueError:
+            print("Invalid date. Please enter YYYY-MM-DD.")
+
+
+    category = input("Enter category: ").strip()
+    while not category:
+        print("Category cannot be empty.")
+        category = input("Enter category: ").strip()
+
+    description = input("Enter description: ").strip()
+    while not description:
+        print("Description cannot be empty.")
+        description = input("Enter description: ").strip()
+
 
     try:
         amount = float(input("Enter amount: $"))
 
-        if amount <= 0:
+        if not math.isfinite(amount) or amount <= 0:
             print("Amount must be greater than zero.")
             return
 
@@ -89,8 +109,15 @@ def delete_transaction(transactions):
         number = int(input("Enter transaction number to delete: "))
 
         if 1 <= number <= len(transactions):
-            transactions.pop(number - 1)
-            print("Transaction deleted successfully!")
+
+            confirm = input("Are you sure you want to delete this transaction? (yes/no): ")
+
+            if confirm.strip().lower() == "yes":
+                transactions.pop(number - 1)
+                print("Transaction deleted successfully!")
+            else:
+                print("Deletion cancelled.")
+
         else:
             print("Invalid transaction number.")
 
@@ -139,6 +166,7 @@ def load_transactions():
 
 
 def main_menu():
+    """Display the main menu and handle user selections."""
     transactions = load_transactions()
 
     while True:
